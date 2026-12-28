@@ -91,7 +91,7 @@
 <p>Graduate students applying to analytics roles spend 15–20 minutes tailoring a résumé for each job description, often across 20–50 roles in a search cycle. Most of that time goes into reading the posting, deciding which existing experience to emphasize, and rewording bullets. The failure mode of doing it with a general chatbot is that the chatbot happily adds skills the candidate does not have.</p>
 <p>For my MSBA 6511 Generative AI project I built a proof of concept that asks a narrower question: can a retrieval-augmented copilot cut tailoring time to under three minutes while only ever rephrasing experience that is already on the résumé?</p>
 <h2 id="data">Data</h2>
-<p>The app takes two inputs: a base résumé (PDF or TXT) and a pasted job description. The repo ships a synthetic sample résumé and three sample postings (data analyst, business analyst, BI analyst) so the demo runs without any personal data. Real résumés are processed locally and never stored by default; the FAISS cache and the application tracker are excluded from the repository.</p>
+<p>The app takes two inputs: a base résumé (PDF or TXT) and a pasted job description. The project uses a synthetic sample résumé and three sample postings (data analyst, business analyst, BI analyst) so the demo runs without any personal data. Real résumés are processed locally and never stored by default; the FAISS cache and the application tracker are kept out of version control.</p>
 <h2 id="method">Method</h2>
 <p>The pipeline is a Streamlit front end over a small LangChain workflow on Azure AI Foundry / Azure OpenAI deployments:</p>
 <ol>
