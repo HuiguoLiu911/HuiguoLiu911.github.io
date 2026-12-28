@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Find the members who will stay – Huiguo Liu</title>
-<meta name="description" content="Consolidated 33 extracts into a DuckDB pipeline covering 539K members, lifted ID matching from 50% to 79%, and segmented 336K members by behavior.">
+<meta name="description" content="Combined membership records from two systems into one DuckDB pipeline, improved ID matching, and checked the team&#39;s early-warning churn models for leakage.">
 <meta property="og:title" content="Find the members who will stay – Huiguo Liu">
-<meta property="og:description" content="Consolidated 33 extracts into a DuckDB pipeline covering 539K members, lifted ID matching from 50% to 79%, and segmented 336K members by behavior.">
+<meta property="og:description" content="Combined membership records from two systems into one DuckDB pipeline, improved ID matching, and checked the team&#39;s early-warning churn models for leakage.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Huiguo Liu">
+<meta property="og:image" content="https://huiguoliu911.github.io/assets/profile.jpg">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,11 +70,11 @@
   <div class="project-header-copy">
     <p class="kicker"><a href="../data-analysis.html">Data Analysis</a> · 01</p>
     <h1>Find the members who will stay</h1>
-    <p class="project-subtitle">YMCA of the North · Member retention pipeline, segmentation and churn QA</p>
+    <p class="project-subtitle">YMCA of the North · Member retention pipeline, segmentation and model checks</p>
     <ul class="tag-chips" aria-label="Topics"><li>DuckDB</li><li>segmentation</li><li>Power BI</li></ul>
-    <p class="project-lede">Consolidated 33 extracts into a DuckDB pipeline covering 539K members, lifted ID matching from 50% to 79%, and segmented 336K members by behavior.</p>
+    <p class="project-lede">Combined membership records from two systems into one DuckDB pipeline, improved ID matching, and checked the team&#39;s early-warning churn models for leakage.</p>
     <dl class="project-meta">
-<div><dt>Role</dt><dd>Visuals / Deliverable Lead; churn-model evaluation and QA; pipeline work</dd></div><div><dt>Context</dt><dd>Carlson Analytics Lab client project, team of five</dd></div>      <div><dt>When</dt><dd>May – Aug 2026</dd></div>
+<div><dt>Role</dt><dd>Visuals / Deliverable Lead; churn-model evaluation; pipeline work</dd></div><div><dt>Context</dt><dd>Carlson Analytics Lab client project, team of five</dd></div>      <div><dt>When</dt><dd>May – Aug 2026</dd></div>
 <div><dt>Stack</dt><dd>Python · DuckDB · pandas · scikit-learn · Power BI · Parquet</dd></div>    </dl>
   </div>
   <div class="project-header-art tone-sky">
@@ -79,41 +82,38 @@
   </div>
 </header>
 
-<section class="result-strip" aria-label="Headline results">
-<div><span>members consolidated</span><strong>539K</strong></div><div><span>engagement records</span><strong>9.4M</strong></div><div><span>cross-system ID match rate</span><strong>50% → 79%</strong></div><div><span>annual retention, minimal to loyal segment</span><strong>60% → 89%</strong></div></section>
 
 <div class="article-layout">
   <article class="article-body">
-    <h2 id="the-question">The question</h2>
-<p>YMCA of the North wanted to know which early behaviors predict whether a new member is still there a year later, and which groups of members deserve attention first. Membership history from 2022 to 2025 lived in two systems, Personify and Salesforce, and the migration between them meant one person could appear under two IDs. Until those records were reconciled, retention could not be measured reliably, let alone predicted.</p>
-<p>I worked on this as part of a five-person Carlson Analytics Lab team in Summer 2026. I was the Visuals / Deliverable Lead and owned the evaluation and QA of the churn models; I also worked on the data pipeline.</p>
-<h2 id="data">Data</h2>
-<p>33 raw extracts from the two systems: facility visits (about 20.8M rows) and program and membership enrollments (about 4.9M rows), 2022–2025, de-identified before analysis (birth dates reduced to year, ZIP codes to five digits). Quality issues included an ID crosswalk that at first matched only about half of members across systems, a 2025 migration that left branch IDs null and had to be backfilled from branch names, ethnicity unknown for roughly 50% of records, and open-ended enrollments where a missing end date meant &ldquo;active&rdquo;. No raw client data or personal data appears in this write-up.</p>
-<h2 id="method">Method</h2>
-<p>We consolidated the extracts into a five-phase DuckDB pipeline: ingest, crosswalk, visit aggregation, churn logic, and assembly. The crosswalk used a two-key matching strategy, which raised the cross-system ID match rate from 50% to 79%. The assembled layer covers 539K members and 9.4M monthly engagement records; the monthly table is queried in DuckDB only, because it is too large to load into pandas comfortably.</p>
-<p>Churn was defined per membership instance with a 40-day grace period, and retention as one minus churn. For segmentation the team ran KMeans with k=4 on four lifetime features (visits per active month, unique branches visited, program categories, active months), with k chosen for interpretability; churn was used only afterwards to describe each segment.</p>
-<p>I owned the evaluation and QA of the churn MVP. That meant time-based, member-grouped splits, a leakage audit that caught a member-level &ldquo;returned after first visit&rdquo; flag and replaced it with a clean 60-day proxy, and a rule that a validation cohort with zero churn positives gets no reported AUC. I also worked on the Power BI dashboard and built the client-facing deliverables.</p>
-<h2 id="results">Results</h2>
+    <p><em>This was client work. This page describes what I did and how. It leaves out the client&rsquo;s data and results.</em></p>
+<h2 id="the-question">The question</h2>
+<p>YMCA of the North wanted to know which early behaviors say something about whether a new member will stay, and which members to reach out to first. Membership history sat in two systems, so one person could appear under two IDs.</p>
+<h2 id="what-i-did">What I did</h2>
 <ul>
-<li>539K members and 9.4M engagement records consolidated; the ID match rate improved from 50% to 79%.</li>
-<li>Four behavior-based segments across 336K members; annual retention ranged from 60% in the minimal-engagement group to 89% among loyal regulars.</li>
-<li>The minimal-engagement group was the largest segment, so it was flagged for early intervention.</li>
-<li>The first-60-day membership churn model reached a validation ROC-AUC of about 0.64. Early visits were a real but weak signal once leakage was removed, and age at signup was the strongest clean predictor.</li>
+<li><strong>Built the pipeline with the team.</strong> We brought raw extracts from both systems into a five-phase DuckDB pipeline: ingest, ID crosswalk, visit aggregation, churn logic and assembly. A two-key matching strategy improved how many people we could match across systems.</li>
+<li><strong>Checked the churn models.</strong> I used time-based splits that kept each member in one group. My leakage audit caught a field that quietly used future information, and we replaced it with a clean one.</li>
+<li><strong>Led visuals and deliverables.</strong> I worked on the Power BI dashboard and built the client-facing materials.</li>
 </ul>
-<h2 id="what-it-changed">What it changed</h2>
-<p>At midterm the client told us they wanted operational decisions, not a higher AUC. The final deliverable followed one thread: risk signal, member segment, program pathway, outreach action. It included an outreach framework that maps risk tier and segment to a recommended contact action, a Power BI dashboard with an annual membership overview and program pathways, a final presentation, and a knowledge-transfer document for YMCA staff.</p>
-<h2 id="limitations-and-next-steps">Limitations and next steps</h2>
-<p>Segmentation uses lifetime features, so it describes members rather than warning about them early. Cross-year comparisons into 2025 are distorted by the system migration, because returning members reappear under new IDs. Retention differences between segments are associations, not effects of any intervention. Next steps the team proposed: a next-60-day reactive model, one settled population definition for segmentation, and a program-category dataset for pathway analysis.</p>
+<h2 id="what-i-decided-carefully">What I decided carefully</h2>
+<ul>
+<li>We described member segments by behavior first and looked at churn only afterwards, so the groups were not built from the answer.</li>
+<li>When a validation group had no churned members, we did not report a score for it.</li>
+<li>We stated that differences between segments are associations, not the effect of an outreach program.</li>
+</ul>
+<h2 id="what-the-client-received">What the client received</h2>
+<p>A dashboard, an outreach framework that links member groups to a suggested action, a final presentation and a handover document for staff.</p>
+<h2 id="what-i-learned">What I learned</h2>
+<p>The client told us they wanted decisions they could act on, not a higher model score. That changed the final deliverable, and it is how I now start a project.</p>
     <section class="article-code">
       <p class="kicker">Code &amp; materials</p>
-      <p>The code lives in a private GitHub repository (HuiguoLiu911/ymca-member-retention-analytics). Access on request — <a href="mailto:liu01959@umn.edu?subject=Find%20the%20members%20who%20will%20stay">send me a note</a>.</p>
+      <p>Client data, code and results stay private. I’m happy to talk through the approach.</p>
     </section>
   </article>
   <aside class="article-aside">
     <nav class="toc" aria-label="On this page">
       <p class="toc-title">On this page</p>
       <ol>
-<li><a href="#the-question">The question</a></li><li><a href="#data">Data</a></li><li><a href="#method">Method</a></li><li><a href="#results">Results</a></li><li><a href="#what-it-changed">What it changed</a></li><li><a href="#limitations-and-next-steps">Limitations and next steps</a></li>      </ol>
+<li><a href="#the-question">The question</a></li><li><a href="#what-i-did">What I did</a></li><li><a href="#what-i-decided-carefully">What I decided carefully</a></li><li><a href="#what-the-client-received">What the client received</a></li><li><a href="#what-i-learned">What I learned</a></li>      </ol>
     </nav>
   </aside>
 </div>
@@ -124,9 +124,9 @@
 
 <footer class="site-footer">
   <span>Huiguo Liu</span>
-  <span class="footer-tagline">Data Analytics | Business Analytics | GenAI</span>
+  <span class="footer-tagline">Data Analytics | Business Analytics | Applied AI</span>
   <span><a href="https://www.linkedin.com/in/huiguo-liu" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/HuiguoLiu911" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.instagram.com/liuhuiguo.02/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:liu01959@umn.edu">Email</a></span>
 </footer>
-<script src="../assets/site.js?v=fda327a0" defer></script>
+<script src="../assets/site.js?v=2edad336" defer></script>
 </body>
 </html>

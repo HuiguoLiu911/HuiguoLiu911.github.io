@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Can you trust the GPS trail? – Huiguo Liu</title>
-<meta name="description" content="Built a Q1–Q5 scoring framework over 15K school-bus trips and 2.35M GPS records, finding 35% of trips unverifiable and five routes with severe data issues.">
+<meta name="description" content="Built spatial and stop-order checks for school-bus GPS data, so that missing data would not be mistaken for poor vendor performance.">
 <meta property="og:title" content="Can you trust the GPS trail? – Huiguo Liu">
-<meta property="og:description" content="Built a Q1–Q5 scoring framework over 15K school-bus trips and 2.35M GPS records, finding 35% of trips unverifiable and five routes with severe data issues.">
+<meta property="og:description" content="Built spatial and stop-order checks for school-bus GPS data, so that missing data would not be mistaken for poor vendor performance.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Huiguo Liu">
+<meta property="og:image" content="https://huiguoliu911.github.io/assets/profile.jpg">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,50 +72,48 @@
     <h1>Can you trust the GPS trail?</h1>
     <p class="project-subtitle">4MATIV Technologies · Trip-performance and data-quality scoring for school buses</p>
     <ul class="tag-chips" aria-label="Topics"><li>geospatial</li><li>root-cause analysis</li><li>Python</li></ul>
-    <p class="project-lede">Built a Q1–Q5 scoring framework over 15K school-bus trips and 2.35M GPS records, finding 35% of trips unverifiable and five routes with severe data issues.</p>
+    <p class="project-lede">Built spatial and stop-order checks for school-bus GPS data, so that missing data would not be mistaken for poor vendor performance.</p>
     <dl class="project-meta">
-<div><dt>Role</dt><dd>Spatial validation, stop-order compliance and root-cause analysis</dd></div><div><dt>Context</dt><dd>Carlson Analytics Lab live case, student team</dd></div>      <div><dt>When</dt><dd>Mar – May 2026</dd></div>
-<div><dt>Stack</dt><dd>Python · pandas · scikit-learn · DBSCAN · OSRM · folium · Haversine</dd></div>    </dl>
+<div><dt>Role</dt><dd>Spatial validation, stop-order checks and root-cause analysis</dd></div><div><dt>Context</dt><dd>Carlson Analytics Lab live case, student team</dd></div>      <div><dt>When</dt><dd>Mar – May 2026</dd></div>
+<div><dt>Stack</dt><dd>Python · pandas · DBSCAN · OSRM · folium · Haversine distance</dd></div>    </dl>
   </div>
   <div class="project-header-art tone-sand">
     <img src="../assets/art/4mativ-gps-route-validation.svg" alt="" width="640" height="400">
   </div>
 </header>
 
-<section class="result-strip" aria-label="Headline results">
-<div><span>school-bus trips</span><strong>15K</strong></div><div><span>GPS records</span><strong>2.35M</strong></div><div><span>trips not spatially verifiable</span><strong>35%</strong></div><div><span>routes with the most severe data issues</span><strong>5</strong></div></section>
 
 <div class="article-layout">
   <article class="article-body">
-    <h2 id="the-question">The question</h2>
-<p>4MATIV Technologies runs student transportation for school districts through its TOMS platform and manages many vendors at once. Every trip leaves a GPS trail, but the trail is often incomplete or noisy, so a basic question was hard to answer: did the vehicle actually run the route as planned? Without a trustworthy answer, vendor performance cannot be judged fairly, and a missing signal is easily mistaken for a missed stop.</p>
-<p>This was a Carlson Analytics Lab live case (Mar 26 – May 1, 2026) done as a student team. I built the analysis line that became the spatial and stop-order parts of the framework and did the root-cause work on data quality.</p>
-<h2 id="data">Data</h2>
-<p>A PostgreSQL export of 4MATIV&rsquo;s TOMS database for two schools, Sep 2025 – Feb 2026: about 15K trips (14,859 rows), 2.35M GPS positions, 1,936 planned route stops, 823 stop locations, 433 vehicles and 16 vendors using five GPS providers that poll every 20 to 60 seconds. Schools and vendors were anonymized; stop coordinates are real and are not reproduced here. The quality problems were the point of the project: 27.3% of trips had zero GPS positions, 230 of 433 vehicles (53%) had no tracking device assigned, and only one trip out of 14,859 ended through the geofence that is supposed to confirm completion. The rest timed out.</p>
-<h2 id="method">Method</h2>
-<p>The team organized the work as five questions, each producing a score per trip: Q1 GPS health, Q2 stop coverage, Q3 route compliance, Q4 timing, and Q5 a combined confidence score with a GREEN / YELLOW / RED flag, aggregated to route, vendor and school level. Missing component scores are imputed as neutral and flagged.</p>
-<p>My part was the spatial reality check. I computed Haversine distances from each GPS trace to every planned stop (80 m radius for regular stops, 300 m for schools) and compared them with the geofencing logs, which split &ldquo;missed&rdquo; stops into genuinely missed, detected but far away, and reached but never detected. I built the stop-order compliance pipeline (did the bus visit stops in the planned sequence) and an early 0–100 per-trip confidence score combining GPS coverage, stop completion, on-time performance and spatial proximity, using Python, pandas, DBSCAN and folium maps.</p>
-<h2 id="results">Results</h2>
+    <p><em>This was client work. This page describes what I did and how. It leaves out the client&rsquo;s data, vendors, routes and results.</em></p>
+<h2 id="the-question">The question</h2>
+<p>4MATIV manages student transportation across many bus vendors. Each trip leaves a GPS trail, but the trail can be incomplete. The team asked how to score vendors fairly when some trips cannot be checked at all.</p>
+<h2 id="what-i-did">What I did</h2>
 <ul>
-<li>35% of trips (5,200 of 14,848) could not be spatially verified, mostly because of GPS gaps concentrated in specific providers.</li>
-<li>The overall stop miss rate was 16.3%, yet 94.6% of trips completed every planned stop; vendor miss rates ranged from 9.0% to 25.3%.</li>
-<li>Root-cause review of the stop-order results showed that morning routes looked 2.2 times worse than afternoon routes partly because the planned stop rank was reversed for morning trips in the pipeline. After the fix the gap was 1.5 times, and 24 routes still had planned sequences that did not match how drivers ran them. Five routes had the most severe data-quality issues and were flagged for investigation.</li>
-<li>Morning stop-order compliance improved every month from September to February, which argues for treating September as an onboarding period in vendor scoring.</li>
+<li><strong>Compared the GPS trail with the plan.</strong> I calculated the distance from each trace to every planned stop and compared it with the geofence logs. This separated stops that were missed from stops that were reached but never recorded.</li>
+<li><strong>Built a stop-order check.</strong> It tests whether a bus visited stops in the planned sequence.</li>
+<li><strong>Looked for root causes.</strong> One direction of travel looked much worse than the other. Part of the gap came from planned stop ranks being reversed in our own pipeline, so I fixed that before we drew conclusions.</li>
+<li><strong>Drafted an early confidence score</strong> that combined GPS coverage, stop completion, timing and distance.</li>
 </ul>
-<h2 id="what-it-changed">What it changed</h2>
-<p>The deliverable was a Python-based scoring framework, a Q1–Q5 methods report with code, vendor scorecards and a final presentation. The recommendations were concrete: assign tracking devices to the 53% of vehicles without one, use low-confidence trips as a daily dispatcher alert, audit the flagged routes before applying compliance scores to vendor contracts, and recalibrate geofence detection.</p>
-<h2 id="limitations-and-next-steps">Limitations and next steps</h2>
-<p>&ldquo;Unverifiable&rdquo; describes a data limitation, not a confirmed missed or late trip, and unscored trips probably skew toward worse-performing ones, so true vendor gaps may be larger than the scores show. Thresholds were calibrated on score distributions rather than ground truth, and component weights were set by judgment. Next steps: field-validate the flagged route sequences, run a sensitivity analysis on the weights, and rebuild the Q1 and Q2 notebooks from the methods report.</p>
+<h2 id="what-i-decided-carefully">What I decided carefully</h2>
+<ul>
+<li>Trips we could not score were reported separately, not given a low grade. Bad data should not count against a vendor.</li>
+<li>&ldquo;Cannot be verified&rdquo; describes the data. It does not mean a trip was missed or late.</li>
+</ul>
+<h2 id="what-the-client-received">What the client received</h2>
+<p>A Python scoring framework, a methods report, vendor scorecards and a final presentation with recommendations on tracking and follow-up reviews.</p>
+<h2 id="what-i-would-do-next">What I would do next</h2>
+<p>Check flagged routes in the field and test how much the scores change when the weights change.</p>
     <section class="article-code">
       <p class="kicker">Code &amp; materials</p>
-      <p>The code lives in a private GitHub repository (HuiguoLiu911/4mativ-gps-route-validation). Access on request — <a href="mailto:liu01959@umn.edu?subject=Can%20you%20trust%20the%20GPS%20trail%3F">send me a note</a>.</p>
+      <p>Client data, code and results stay private. I’m happy to talk through the approach.</p>
     </section>
   </article>
   <aside class="article-aside">
     <nav class="toc" aria-label="On this page">
       <p class="toc-title">On this page</p>
       <ol>
-<li><a href="#the-question">The question</a></li><li><a href="#data">Data</a></li><li><a href="#method">Method</a></li><li><a href="#results">Results</a></li><li><a href="#what-it-changed">What it changed</a></li><li><a href="#limitations-and-next-steps">Limitations and next steps</a></li>      </ol>
+<li><a href="#the-question">The question</a></li><li><a href="#what-i-did">What I did</a></li><li><a href="#what-i-decided-carefully">What I decided carefully</a></li><li><a href="#what-the-client-received">What the client received</a></li><li><a href="#what-i-would-do-next">What I would do next</a></li>      </ol>
     </nav>
   </aside>
 </div>
@@ -123,9 +124,9 @@
 
 <footer class="site-footer">
   <span>Huiguo Liu</span>
-  <span class="footer-tagline">Data Analytics | Business Analytics | GenAI</span>
+  <span class="footer-tagline">Data Analytics | Business Analytics | Applied AI</span>
   <span><a href="https://www.linkedin.com/in/huiguo-liu" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/HuiguoLiu911" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.instagram.com/liuhuiguo.02/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:liu01959@umn.edu">Email</a></span>
 </footer>
-<script src="../assets/site.js?v=fda327a0" defer></script>
+<script src="../assets/site.js?v=2edad336" defer></script>
 </body>
 </html>

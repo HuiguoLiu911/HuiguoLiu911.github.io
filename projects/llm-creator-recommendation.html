@@ -8,6 +8,9 @@
 <meta property="og:title" content="Find the creators keyword search missed – Huiguo Liu">
 <meta property="og:description" content="Recall-first TikTok creator ranking with embeddings and a Claude classifier; showed keyword scraping found only 28 of 259 expert-picked creators (10.8%).">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Huiguo Liu">
+<meta property="og:image" content="https://huiguoliu911.github.io/assets/profile.jpg">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,13 +68,13 @@
 <main id="main" class="canvas article-canvas">
 <header class="project-header reveal">
   <div class="project-header-copy">
-    <p class="kicker"><a href="../ai-projects.html">AI Projects</a> · 04</p>
+    <p class="kicker"><a href="../ai-projects.html">AI Projects</a> · 01</p>
     <h1>Find the creators keyword search missed</h1>
-    <p class="project-subtitle">LLM Business Application course · creator recommendation system on yes&amp; data</p>
+    <p class="project-subtitle">LLM Business Application course · creator recommendation system</p>
     <ul class="tag-chips" aria-label="Topics"><li>ranking</li><li>embeddings</li><li>Claude</li></ul>
     <p class="project-lede">Recall-first TikTok creator ranking with embeddings and a Claude classifier; showed keyword scraping found only 28 of 259 expert-picked creators (10.8%).</p>
     <dl class="project-meta">
-<div><dt>Role</dt><dd>Solo developer and report author</dd></div><div><dt>Context</dt><dd>LLM Business Application course (Option 2), built on yes&amp; campaign data</dd></div>      <div><dt>When</dt><dd>Aug 2026</dd></div>
+<div><dt>Role</dt><dd>Solo developer and report author</dd></div><div><dt>Context</dt><dd>LLM Business Application course (Option 2)</dd></div>      <div><dt>When</dt><dd>Aug 2026</dd></div>
 <div><dt>Stack</dt><dd>Python · pandas · scikit-learn · Apify · Claude API · Streamlit · pytest</dd></div>    </dl>
   </div>
   <div class="project-header-art tone-sand">
@@ -85,7 +88,7 @@
 <div class="article-layout">
   <article class="article-body">
     <h2 id="the-question">The question</h2>
-<p>Influencer marketing teams source creators by picking keywords, running a scraper, filtering the long list by follower count and average views, and reviewing the rest by hand. It looks like a search problem. For my LLM Business Application course project (Option 2: a business plan plus a working prototype) I argued it is really two problems, recall and precision, and that conflating them is why the long lists are bad. The use case came from my work with yes&amp;, an AI camera app sourcing digital-collage, scrapbook and photo-dump creators on TikTok.</p>
+<p>Influencer marketing teams source creators by picking keywords, running a scraper, filtering the long list by follower count and average views, and reviewing the rest by hand. It looks like a search problem. For my LLM Business Application course project (Option 2: a business plan plus a working prototype) I argued it is really two problems, recall and precision, and that conflating them is why the long lists are bad. The use case was a consumer app looking for digital-collage, scrapbook and photo-dump creators on TikTok.</p>
 <h2 id="data">Data</h2>
 <p>The inputs were a 4,248-creator long list from earlier keyword scraping, a hand-curated gold set of 259 creators an expert had approved, and Apify-fetched profiles and recent posts for the candidates I chose to enrich. All creator identifiers, emails and raw payloads stay out of the repository; the pipeline also ships a synthetic fixture campaign whose handles are prefixed so demo data can never leak into a real run.</p>
 <h2 id="method">Method</h2>
@@ -102,7 +105,7 @@
 <li>Total cloud spend for every result: $5.16.</li>
 </ul>
 <h2 id="what-it-changed">What it changed</h2>
-<p>The report reframed the client&rsquo;s sourcing problem from &ldquo;scrape more&rdquo; to &ldquo;measure recall, derive thresholds from your own approved set, and treat review decisions as training data&rdquo;. The measured thresholds replaced the intuition-based ones, and the contaminated gold set became a cleanup task with a &ldquo;most suspicious first&rdquo; sort in the review UI. The prototype runs end to end offline on fixtures with 167 passing tests.</p>
+<p>The report reframed the sourcing problem from &ldquo;scrape more&rdquo; to &ldquo;measure recall, derive thresholds from your own approved set, and treat review decisions as training data&rdquo;. The measured thresholds replaced the intuition-based ones, and the contaminated gold set became a cleanup task with a &ldquo;most suspicious first&rdquo; sort in the review UI. The prototype runs end to end offline on fixtures with 167 passing tests.</p>
 <h2 id="next-steps">Next steps</h2>
 <ul>
 <li>Clean the gold set and review new candidates.</li>
@@ -110,7 +113,7 @@
 </ul>
     <section class="article-code">
       <p class="kicker">Code &amp; materials</p>
-      <p>The code lives in a private GitHub repository (HuiguoLiu911/llm-creator-recommendation). Access on request — <a href="mailto:liu01959@umn.edu?subject=Find%20the%20creators%20keyword%20search%20missed">send me a note</a>.</p>
+      <p>The code is not public. <a href="mailto:liu01959@umn.edu?subject=Find%20the%20creators%20keyword%20search%20missed">Send me a note</a> and I’m happy to walk through it.</p>
     </section>
   </article>
   <aside class="article-aside">
@@ -123,14 +126,14 @@
 </div>
 
 <nav class="project-nav" aria-label="More projects">
-<a class="project-nav-link prev" href="../projects/resume-jd-copilot.html"><span>← Previous</span><strong>Tailor a résumé without inventing anything</strong></a><a class="project-nav-link next" href="../projects/yesand-creator-sourcing.html"><span>Next →</span><strong>Tier 8,562 TikTok creators into KOL, KOC, UGC</strong></a></nav>
+<span></span><a class="project-nav-link next" href="../projects/sponsor-intake-copilot.html"><span>Next →</span><strong>Turn messy kickoff notes into a project charter</strong></a></nav>
 </main>
 
 <footer class="site-footer">
   <span>Huiguo Liu</span>
-  <span class="footer-tagline">Data Analytics | Business Analytics | GenAI</span>
+  <span class="footer-tagline">Data Analytics | Business Analytics | Applied AI</span>
   <span><a href="https://www.linkedin.com/in/huiguo-liu" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/HuiguoLiu911" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.instagram.com/liuhuiguo.02/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:liu01959@umn.edu">Email</a></span>
 </footer>
-<script src="../assets/site.js?v=fda327a0" defer></script>
+<script src="../assets/site.js?v=2edad336" defer></script>
 </body>
 </html>

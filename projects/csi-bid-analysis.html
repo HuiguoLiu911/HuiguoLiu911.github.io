@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where did the bids miss the mark? – Huiguo Liu</title>
-<meta name="description" content="Cleaned and classified 1,661 road-construction auction records across six Midwest states in Excel and Tableau; found grading and earthwork bids running about $1M over and Minnesota bids the most accurate baseline.">
+<meta name="description" content="Cleaned and classified road-construction bid records, then built a Tableau dashboard showing where a contractor&#39;s bids were close and where they were off.">
 <meta property="og:title" content="Where did the bids miss the mark? – Huiguo Liu">
-<meta property="og:description" content="Cleaned and classified 1,661 road-construction auction records across six Midwest states in Excel and Tableau; found grading and earthwork bids running about $1M over and Minnesota bids the most accurate baseline.">
+<meta property="og:description" content="Cleaned and classified road-construction bid records, then built a Tableau dashboard showing where a contractor&#39;s bids were close and where they were off.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Huiguo Liu">
+<meta property="og:image" content="https://huiguoliu911.github.io/assets/profile.jpg">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,11 +70,11 @@
   <div class="project-header-copy">
     <p class="kicker"><a href="../data-analysis.html">Data Analysis</a> · 03</p>
     <h1>Where did the bids miss the mark?</h1>
-    <p class="project-subtitle">Central Specialties Inc · Construction-bidding strategy from two years of auction records</p>
+    <p class="project-subtitle">Central Specialties Inc · Construction-bidding analysis in Excel and Tableau</p>
     <ul class="tag-chips" aria-label="Topics"><li>Tableau</li><li>Excel</li><li>segmentation</li></ul>
-    <p class="project-lede">Cleaned and classified 1,661 road-construction auction records across six Midwest states in Excel and Tableau; found grading and earthwork bids running about $1M over and Minnesota bids the most accurate baseline.</p>
+    <p class="project-lede">Cleaned and classified road-construction bid records, then built a Tableau dashboard showing where a contractor&#39;s bids were close and where they were off.</p>
     <dl class="project-meta">
-<div><dt>Role</dt><dd>Data cleaning, project-type classification and the Tableau dashboard, in a five-person team</dd></div><div><dt>Context</dt><dd>Carlson Analytics Lab live case, Fall 2025</dd></div>      <div><dt>When</dt><dd>Oct – Dec 2025</dd></div>
+<div><dt>Role</dt><dd>Data cleaning, project classification and the Tableau dashboard, in a five-person team</dd></div><div><dt>Context</dt><dd>Carlson Analytics Lab live case, Fall 2025</dd></div>      <div><dt>When</dt><dd>Oct – Dec 2025</dd></div>
 <div><dt>Stack</dt><dd>Excel · Power Query · Pivot Tables · Tableau</dd></div>    </dl>
   </div>
   <div class="project-header-art tone-peach">
@@ -79,39 +82,37 @@
   </div>
 </header>
 
-<section class="result-strip" aria-label="Headline results">
-<div><span>auction records, Aug 2023 – Sep 2025</span><strong>1,661</strong></div><div><span>Midwest states</span><strong>6</strong></div><div><span>baseline win rate (114 of 608 bids)</span><strong>18.75%</strong></div><div><span>average overbid on grading and earthwork</span><strong>~$1M</strong></div></section>
 
 <div class="article-layout">
   <article class="article-body">
-    <h2 id="the-question">The question</h2>
-<p>Central Specialties Inc (CSI) is a Midwest road-construction contractor that bids on public highway lettings, mainly in Minnesota and North Dakota. It had two years of auction results and a direct question for our Carlson Analytics Lab team: where are our bids competitive, where are our estimates off, and how should that change what we bid on next?</p>
-<p>I was one of five students on the engagement. I cleaned and classified the records, and built the Tableau dashboard the recommendations were presented from.</p>
-<h2 id="data">Data</h2>
-<p>1,661 road-construction auction records from August 2023 to September 2025 across six states: Iowa, Minnesota, Montana, North Dakota, Nebraska and South Dakota. Each record lists the project, the letting, the bidders and their bid amounts. CSI itself bid 608 times and won 114, an 18.75% win rate. The records are public letting results, but the client&rsquo;s internal cost assumptions stayed with the client; nothing here reproduces them.</p>
-<h2 id="method">Method</h2>
-<p>The work was descriptive analytics and segmentation, done in Excel and Tableau. Cleaning and reshaping happened in Excel with Power Query and Pivot Tables: bidders were re-ranked 1 to 15 within each project, and counties were estimated from project coordinates. Because the raw data had no usable project-type field, I built a six-category classification from the material composition of each job (the share of asphalt mix tonnage and grading tonnage): shoulder and maintenance, grading and earthwork, maintenance and reconstruction, grading-heavy preparation, resurfacing and overlay, and heavy asphalt paving. The Tableau dashboard then compared bid accuracy (CSI&rsquo;s bid against the winning bid), win rates by county and project type, and competitor patterns.</p>
-<h2 id="results">Results</h2>
+    <p><em>This was client work. This page describes what I did and how. It leaves out the client&rsquo;s data and results.</em></p>
+<h2 id="the-question">The question</h2>
+<p>Central Specialties Inc is a Midwest road-construction contractor. It asked our team where its bids were competitive, where its estimates were off, and how that should change what it bids on next.</p>
+<h2 id="what-i-did">What I did</h2>
 <ul>
-<li>Project type was the strongest indicator of over- or under-bidding. Grading and earthwork and shoulder and maintenance projects carried the largest gaps, about $1M average overbid, while resurfacing and overlay bids were the most accurate.</li>
-<li>Minnesota bids were the most accurate; North Dakota and Iowa bids deviated more, so the Minnesota estimating approach became the benchmark for the other states.</li>
-<li>County-level win rates varied widely, from about a third to 60% in the counties where CSI bid most often, which pointed to where its cost structure was genuinely competitive.</li>
-<li>Some project types performed better in particular months, which suggested seasonal bidding windows.</li>
+<li><strong>Cleaned the records</strong> in Excel with Power Query and Pivot Tables, re-ranked the bidders within each project and estimated counties from project coordinates.</li>
+<li><strong>Created project types.</strong> The raw data had no usable category, so I built one from the materials in each job.</li>
+<li><strong>Built the Tableau dashboard</strong> that compared bid accuracy, win rates by county and project type, and competitor patterns. The team presented its recommendations from this dashboard.</li>
 </ul>
-<h2 id="what-it-changed">What it changed</h2>
-<p>Three recommendations went to the client: align cost assumptions with project type instead of using one bidding formula, concentrate bids on the types and months that have historically won, and use the Minnesota framework to correct estimates in North Dakota and Iowa. Together they gave CSI a concrete starting point for lifting its 18.75% baseline win rate.</p>
-<h2 id="limitations-and-next-steps">Limitations and next steps</h2>
-<p>The $1M figure is an observed average overbid, not a saving or a projected win-rate gain. The analysis is descriptive: it shows where bids missed, not why, because the records do not capture scope differences, subcontractor quotes or the client&rsquo;s margin targets. A natural next step is a bid-calibration model that predicts the winning bid per project type and lets the estimator choose a margin against it.</p>
+<h2 id="what-i-decided-carefully">What I decided carefully</h2>
+<ul>
+<li>An average gap between bids is something we observed. It is not a promised saving.</li>
+<li>The records show where bids missed, not why. They do not include scope differences or margin targets, and we said so.</li>
+</ul>
+<h2 id="what-the-client-received">What the client received</h2>
+<p>The dashboard and three recommendations on cost assumptions, where to focus bids and which estimating approach to use as a reference.</p>
+<h2 id="what-i-would-do-next">What I would do next</h2>
+<p>Build a model that estimates the winning bid for each project type and leaves the margin decision to the estimator.</p>
     <section class="article-code">
       <p class="kicker">Code &amp; materials</p>
-      <p>This work was delivered inside a client engagement; no public code is available. Happy to walk through the approach on a call.</p>
+      <p>Client data, code and results stay private. I’m happy to talk through the approach.</p>
     </section>
   </article>
   <aside class="article-aside">
     <nav class="toc" aria-label="On this page">
       <p class="toc-title">On this page</p>
       <ol>
-<li><a href="#the-question">The question</a></li><li><a href="#data">Data</a></li><li><a href="#method">Method</a></li><li><a href="#results">Results</a></li><li><a href="#what-it-changed">What it changed</a></li><li><a href="#limitations-and-next-steps">Limitations and next steps</a></li>      </ol>
+<li><a href="#the-question">The question</a></li><li><a href="#what-i-did">What I did</a></li><li><a href="#what-i-decided-carefully">What I decided carefully</a></li><li><a href="#what-the-client-received">What the client received</a></li><li><a href="#what-i-would-do-next">What I would do next</a></li>      </ol>
     </nav>
   </aside>
 </div>
@@ -122,9 +123,9 @@
 
 <footer class="site-footer">
   <span>Huiguo Liu</span>
-  <span class="footer-tagline">Data Analytics | Business Analytics | GenAI</span>
+  <span class="footer-tagline">Data Analytics | Business Analytics | Applied AI</span>
   <span><a href="https://www.linkedin.com/in/huiguo-liu" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/HuiguoLiu911" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.instagram.com/liuhuiguo.02/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:liu01959@umn.edu">Email</a></span>
 </footer>
-<script src="../assets/site.js?v=fda327a0" defer></script>
+<script src="../assets/site.js?v=2edad336" defer></script>
 </body>
 </html>
